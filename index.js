@@ -1,3 +1,7 @@
+// WorldOS-ST SP46 FIX1 imports
+import {createSilentPocket46} from './core/silent-pocket.js';
+// Fin WorldOS-ST SP46 FIX1 imports
+
 // WorldOS-ST C5 - Release 0.4.5
 import {createIntroGuardC5} from './core/intro-guard.js';
 // Fin WorldOS-ST C5 imports
@@ -3257,11 +3261,118 @@ hooks40.render.push(()=>{try{introC3.mount();introC3.auto();}catch(error){consol
 const introGuardC5=createIntroGuardC5({desktop:()=>ui});
 hooks40.render.push(()=>{try{introGuardC5.watch();introGuardC5.sweep();}catch(error){console.warn('[WorldOS C5]',error);}});
 // C5 END
+// SP46 FIX1 BEGIN
+const pocket46=createSilentPocket46({
+    settings:()=>settings(),
+    desktop:()=>ui,
+    mobile:()=>isMobile(),
+    clearPrompt:()=>platformE2.setPrompt(MODULE,''),
+    save:()=>saveSettings(),
+    rebuild:()=>updateInjection(),
+    busy:()=>!!(
+        generating||busy43||flight43||
+        wait43||sending43||saving44
+    ),
+    notice:text=>toastr.info(text,'WorldOS-ST'),
+    apps:()=>all20(),
+    enabled:id=>enabled20(id),
+    show:id=>{
+        mobileShow30(id);
+        renderAll();
+    },
+    map:()=>mapX1.open(),
+    rpg:()=>rpgR1.open(),
+    store:()=>store20(),
+    checkpoint:()=>checkpointSave30(),
+    load:()=>checkpointLoad30(),
+    openSettings:()=>ui?.querySelector('[data-act="settings"]')?.click(),
+    leave:()=>toggleDesktop(false)
+});
+
+const updateBefore46=updateInjection;
+
+updateInjection=function(...args){
+    if(pocket46.silent()){
+        scopeCheck43();
+        pocket46.clear();
+        return;
+    }
+    return updateBefore46(...args);
+};
+
+const startBefore46=start43;
+
+start43=function(...args){
+    if(pocket46.block('turn')){
+        scopeCheck43();
+        stopped43=false;
+        flight43=null;
+        wait43=null;
+        pocket46.clear();
+        return;
+    }
+    return startBefore46(...args);
+};
+
+const processBefore46=processMessage;
+
+processMessage=async function(...args){
+    if(pocket46.block('process')){
+        scopeCheck43();
+        renderAll();
+        return;
+    }
+    return processBefore46(...args);
+};
+
+const seedBefore46=seed20;
+
+seed20=async function(...args){
+    if(pocket46.block('seed'))return;
+    return seedBefore46(...args);
+};
+
+const waitBefore46=wait40;
+
+wait40=function(...args){
+    if(pocket46.silent()){
+        toastr.info(
+            'Silent mantiene el reloj automatico en pausa.',
+            'WorldOS-ST'
+        );
+        return;
+    }
+    return waitBefore46(...args);
+};
+
+const refreshSettingsBefore46=refreshSettingsUi;
+
+refreshSettingsUi=function(...args){
+    const result=refreshSettingsBefore46(...args);
+    pocket46.syncSettings();
+    return result;
+};
+
+hooks40.render.push(()=>{
+    try{
+        pocket46.mount();
+    }catch(error){
+        console.warn('[WorldOS Pocket]',error);
+    }
+});
+
+globalThis.WorldOS46=Object.freeze({
+    report:()=>pocket46.report(),
+    menu:()=>pocket46.openSheet()
+});
+// SP46 FIX1 END
 jQuery(async () => {
     const c = ctx();
     const ev = platformE2.events();
     settings();
     bindSettings();
+    // SP46 FIX1 settings
+    pocket46.mount();
     buildDesktop();
 
     $('#extensionsMenu').append(`<div id="wos-menu-btn" class="list-group-item flex-container flexGap5 interactable" tabindex="0">
@@ -3315,5 +3426,5 @@ jQuery(async () => {
     });
 
     updateInjection();
-    budgetE43.expose(); compactE42.expose(); contextE41.mount(); globalThis.WorldOS=Object.freeze({version:'0.4.0',report:()=>({compactacion:WorldOSE42.report(),presupuesto:WorldOSE43.report()})}); mapX2.expose(); mapX2.mount(); mapX1.expose(); mapX1.mount(); linksL3.expose(); portraitsL2.expose(); livingL1.expose(); livingL1.mount(); socialS3.expose(); tinderS2.expose(); echoS1.expose(); uiI3.start(); charactersI2.expose(); charactersI2.mount(); identityI1.expose(); identityI1.mount(); paperR2.expose(); paperR2.hook(); autoR2.expose(); rpgR1.expose(); rpgR1.mount(); tiktokC1.expose(); tiktokC1.mount(); appsR3.expose(); appsR3.mount(); introC3.expose(); introC3.mount(); introGuardC5.watch(); introGuardC5.sweep(); globalThis.WorldOSC5=Object.freeze({report:()=>introGuardC5.report()}); console.log('[WorldOS-ST] cargado · 0.4.5 Creativity');
+    budgetE43.expose(); compactE42.expose(); contextE41.mount(); globalThis.WorldOS=Object.freeze({version:'0.4.0',report:()=>({compactacion:WorldOSE42.report(),presupuesto:WorldOSE43.report()})}); mapX2.expose(); mapX2.mount(); mapX1.expose(); mapX1.mount(); linksL3.expose(); portraitsL2.expose(); livingL1.expose(); livingL1.mount(); socialS3.expose(); tinderS2.expose(); echoS1.expose(); uiI3.start(); charactersI2.expose(); charactersI2.mount(); identityI1.expose(); identityI1.mount(); paperR2.expose(); paperR2.hook(); autoR2.expose(); rpgR1.expose(); rpgR1.mount(); tiktokC1.expose(); tiktokC1.mount(); appsR3.expose(); appsR3.mount(); introC3.expose(); introC3.mount(); introGuardC5.watch(); introGuardC5.sweep(); globalThis.WorldOSC5=Object.freeze({report:()=>introGuardC5.report()}); pocket46.mount(); console.log('[WorldOS-ST] cargado · Silent Pocket FIX1');
 });

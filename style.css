@@ -516,3 +516,436 @@ b.wos-good { color: var(--wos-good); } b.wos-mid { color: var(--wos-mid); } b.wo
 .wos-igimg40{font-size:40px}
 .wos-igprof40{grid-template-columns:1fr;justify-items:center;text-align:center}
 }
+
+/* WORLDOS-SP46-FIX1-BEGIN */
+
+#wos-desktop #wos-plus46 {
+    display:none;
+}
+
+#wos-desktop dialog.wos-sheet46 {
+    background:var(--wos-win);
+    color:var(--wos-text);
+    border:1px solid var(--wos-border);
+    box-shadow:0 -12px 45px #0002;
+    overflow:auto;
+    overscroll-behavior:contain;
+}
+
+#wos-desktop dialog.wos-sheet46::backdrop {
+    background:rgba(12,15,25,.38);
+    backdrop-filter:blur(4px);
+}
+
+@media (max-width:768px){
+
+    #wos-desktop {
+        box-sizing:border-box;
+        height:var(--wos-vh46,100dvh)!important;
+        min-height:0!important;
+        max-height:var(--wos-vh46,100dvh)!important;
+        overflow:hidden;
+        padding-bottom:0!important;
+    }
+
+    #wos-desktop .wos-topbar {
+        min-height:46px;
+        padding:3px 8px;
+        gap:6px;
+        flex-shrink:0;
+    }
+
+    #wos-desktop .wos-title {
+        min-width:0;
+        font-size:14px;
+    }
+
+    #wos-desktop #wos-world-name {
+        white-space:nowrap;
+        overflow:hidden;
+        text-overflow:ellipsis;
+    }
+
+    #wos-desktop .wos-top-right {
+        gap:5px;
+    }
+
+    #wos-desktop .wos-top-right .wos-wide30 {
+        display:none!important;
+    }
+
+    #wos-desktop .wos-top-right button {
+        min-height:40px;
+        white-space:nowrap;
+    }
+
+    #wos-desktop #wos-area {
+        flex:1 1 0;
+        min-height:0;
+        min-width:0;
+        padding:0!important;
+        overflow:hidden;
+    }
+
+    #wos-desktop .wos-win {
+        min-width:0!important;
+        min-height:0!important;
+        max-width:100%!important;
+        max-height:100%!important;
+    }
+
+    #wos-desktop .wos-win[hidden] {
+        display:none!important;
+    }
+
+    #wos-desktop .wos-win-head {
+        flex-shrink:0;
+        min-height:40px;
+        padding:5px 12px;
+    }
+
+    #wos-desktop .wos-win[data-app="story"] .wos-win-head {
+        display:none!important;
+    }
+
+    #wos-desktop .wos-win-body {
+        min-height:0;
+        min-width:0;
+        overscroll-behavior:contain;
+        -webkit-overflow-scrolling:touch;
+    }
+
+    #wos-desktop #wos-body-story {
+        display:flex;
+        flex-direction:column;
+        min-height:0;
+        overflow:hidden;
+        padding:0!important;
+    }
+
+    #wos-desktop .wos-clock {
+        flex-shrink:0;
+        max-width:100%;
+        gap:6px;
+        padding:5px 8px;
+        overflow-x:auto;
+        scrollbar-width:none;
+        justify-content:flex-start;
+        flex-wrap:nowrap;
+    }
+
+    #wos-desktop .wos-clock>* {
+        flex-shrink:0;
+    }
+
+    #wos-desktop .wos-clock span {
+        padding:5px 9px;
+        font-size:12px;
+        white-space:nowrap;
+    }
+
+    #wos-desktop .wos-storytabs30 {
+        flex-shrink:0;
+    }
+
+    #wos-desktop #wos-story {
+        flex:1 1 0;
+        min-height:0;
+        min-width:0;
+        overflow-y:auto;
+        overscroll-behavior:contain;
+        padding:8px 13px 12px;
+        overflow-wrap:anywhere;
+        -webkit-overflow-scrolling:touch;
+    }
+
+    #wos-desktop #wos-story .wos-card {
+        font-size:16px;
+        line-height:1.65;
+        overflow-wrap:anywhere;
+    }
+
+    #wos-desktop #wos-actions {
+        display:flex;
+        flex-wrap:nowrap;
+        overflow-x:auto;
+        max-width:100%;
+        flex-shrink:0;
+        gap:6px;
+        scrollbar-width:none;
+        padding:5px 10px;
+    }
+
+    #wos-desktop #wos-actions:empty {
+        display:none;
+    }
+
+    #wos-desktop #wos-actions button {
+        flex:0 0 auto;
+        min-height:44px;
+        max-width:78vw;
+        white-space:normal;
+    }
+
+    #wos-desktop .wos-input {
+        display:flex!important;
+        align-items:flex-end;
+        gap:7px;
+        flex-shrink:0;
+        padding:8px 9px!important;
+        min-width:0;
+    }
+
+    #wos-desktop #wos-input {
+        flex:1 1 0;
+        min-width:0!important;
+        width:0;
+        min-height:46px;
+        max-height:120px;
+        padding:11px;
+        font-size:16px!important;
+        line-height:1.4;
+        resize:none;
+        border-radius:16px;
+        overflow-y:auto;
+    }
+
+    #wos-desktop #wos-plus46,
+    #wos-desktop #wos-send {
+        display:grid!important;
+        place-items:center;
+        width:46px!important;
+        height:46px!important;
+        min-width:46px;
+        min-height:46px;
+        flex:0 0 46px;
+        border-radius:15px;
+        padding:0!important;
+        touch-action:manipulation;
+    }
+
+    #wos-desktop #wos-plus46 {
+        background:var(--wos-accent-soft);
+        color:var(--wos-accent);
+        font-size:26px;
+        font-weight:500;
+    }
+
+    #wos-desktop #wos-send {
+        background:var(--wos-accent);
+        color:white;
+        font-size:20px;
+    }
+
+    #wos-desktop .wos-mobile30 {
+        position:relative!important;
+        inset:auto!important;
+        display:flex!important;
+        flex:0 0 auto!important;
+        width:100%;
+        height:auto!important;
+        min-height:54px;
+        gap:4px;
+        padding:4px 7px calc(4px + env(safe-area-inset-bottom))!important;
+        border-top:1px solid var(--wos-border);
+        background:var(--wos-win);
+        z-index:2;
+    }
+
+    #wos-desktop .wos-mobile30 button:not([hidden]) {
+        flex:1 1 0;
+        min-width:0;
+        min-height:46px;
+        border-radius:13px;
+        touch-action:manipulation;
+    }
+
+    #wos-desktop .wos-mobile30 button[hidden] {
+        display:none!important;
+    }
+
+    #wos-desktop .wos-mobile30 small {
+        font-size:11px!important;
+        line-height:1.2;
+        overflow:hidden;
+        text-overflow:ellipsis;
+        max-width:100%;
+    }
+
+    #wos-desktop dialog.wos-sheet46 {
+        position:fixed;
+        inset:auto 0 0 0!important;
+        margin:0 auto!important;
+        width:min(100%,560px)!important;
+        max-width:100%!important;
+        max-height:calc(var(--wos-vh46,100dvh) - 50px)!important;
+        padding:12px 14px calc(16px + env(safe-area-inset-bottom));
+        border-radius:25px 25px 0 0;
+        box-sizing:border-box;
+    }
+
+    #wos-desktop .wos-sheet46 header {
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        padding:0 4px 10px;
+        font-size:18px;
+    }
+
+    #wos-desktop .wos-sheet46 header button {
+        width:44px;
+        height:44px;
+        font-size:25px;
+        background:var(--wos-bg);
+        border-radius:50%;
+    }
+
+    #wos-desktop .wos-grid46 {
+        display:grid;
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:9px;
+    }
+
+    #wos-desktop button.wos-tile46 {
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        gap:8px;
+        min-width:0;
+        min-height:88px;
+        padding:10px 4px;
+        background:var(--wos-bg);
+        color:var(--wos-text);
+        border:1px solid var(--wos-border);
+        border-radius:18px;
+        touch-action:manipulation;
+    }
+
+    #wos-desktop button.wos-tile46:active {
+        background:var(--wos-accent-soft);
+        transform:scale(.97);
+    }
+
+    #wos-desktop .wos-tile46 span {
+        font-size:29px;
+        line-height:1.2;
+    }
+
+    #wos-desktop .wos-tile46 small {
+        font-weight:600;
+        font-size:12px;
+        line-height:1.2;
+        overflow-wrap:anywhere;
+    }
+
+    #wos-desktop .wos-foot46 {
+        text-align:center;
+        color:var(--wos-muted);
+        font-size:12px;
+        padding-top:16px;
+    }
+
+    #wos-desktop dialog:not(.wos-sheet46) {
+        box-sizing:border-box!important;
+        min-width:0!important;
+        max-width:calc(100vw - 16px)!important;
+        max-height:calc(var(--wos-vh46,100dvh) - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+        overflow:auto!important;
+        overscroll-behavior:contain;
+        margin:auto;
+    }
+
+    #wos-desktop dialog input:not([type="checkbox"]):not([type="radio"]),
+    #wos-desktop dialog textarea,
+    #wos-desktop dialog select,
+    #wos-desktop .wos-compose40 input,
+    #wos-desktop .wos-compose40 textarea,
+    #wos-desktop .wos-gmform40 input,
+    #wos-desktop .wos-gmform40 textarea {
+        min-width:0!important;
+        max-width:100%!important;
+        font-size:16px!important;
+        box-sizing:border-box;
+    }
+
+    #wos-desktop dialog header {
+        flex-wrap:wrap;
+        gap:6px;
+    }
+
+    #wos-desktop dialog button,
+    #wos-desktop .wos-tabs40 button,
+    #wos-desktop .wos-compose40 button,
+    #wos-desktop .wos-tinbtns40 button,
+    #wos-desktop .wos-back40 {
+        min-height:44px;
+        touch-action:manipulation;
+    }
+
+    #wos-desktop .wos-wa40,
+    #wos-desktop .wos-wachat40,
+    #wos-desktop .wos-walist40,
+    #wos-desktop .wos-wamsgs40 {
+        min-width:0;
+        min-height:0;
+    }
+
+    #wos-desktop .wos-wamsgs40 {
+        overflow-y:auto;
+        overscroll-behavior:contain;
+        -webkit-overflow-scrolling:touch;
+    }
+
+    #wos-desktop .wos-bub40 {
+        overflow-wrap:anywhere;
+        max-width:88%;
+    }
+
+    #wos-desktop .wos-compose40 {
+        flex-shrink:0;
+        min-width:0;
+    }
+
+    #wos-desktop .wos-gmform40 textarea {
+        min-height:110px;
+    }
+
+    #wos-desktop.wos-keyboard46 .wos-mobile30,
+    #wos-desktop.wos-keyboard46 .wos-topbar,
+    #wos-desktop.wos-keyboard46 #wos-actions,
+    #wos-desktop.wos-keyboard46 .wos-storytabs30 {
+        display:none!important;
+    }
+
+    #wos-desktop.wos-keyboard46 .wos-input {
+        padding-bottom:6px!important;
+    }
+}
+
+@media (max-width:360px){
+    #wos-desktop .wos-grid46 {
+        gap:6px;
+    }
+
+    #wos-desktop button.wos-tile46 {
+        min-height:78px;
+    }
+
+    #wos-desktop .wos-tile46 small {
+        font-size:11px;
+    }
+
+    #wos-desktop .wos-input {
+        gap:5px;
+        padding-inline:6px!important;
+    }
+}
+
+@media (min-width:520px) and (max-width:768px){
+    #wos-desktop .wos-grid46 {
+        grid-template-columns:repeat(4,minmax(0,1fr));
+    }
+}
+
+/* WORLDOS-SP46-FIX1-END */

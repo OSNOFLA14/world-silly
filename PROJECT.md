@@ -681,3 +681,23 @@ Etapa actual: E4.1.
 - Consola: WorldOSC3.report(), .open().
 
 <!-- WORLDOS-C3-END -->
+
+<!-- WORLDOS-SP46-FIX1-BEGIN -->
+## 0.4.6 en desarrollo - Silent Pocket FIX1
+
+- core/silent-pocket.js.
+- Silent global mediante settings().silent46.
+- Por defecto activo.
+- Limpieza de la inyeccion de WorldOS.
+- Bloqueo de start43, processMessage y seed20 en Silent.
+- Esperar y sugerencias de App Studio pausadas en Silent.
+- No interpreta automaticamente la narracion.
+- No modifica el preset guardado.
+- Boton + y menu movil inferior.
+- Ajustes de viewport, teclado, dialogos y navegacion.
+- Escritorio de PC conserva sus ventanas.
+- Diagnostico: WorldOS46.report().
+- Pendiente comprobar en navegador y auditar otros generadores.
+- Pendientes tabletas anchas y avatares SVG.
+- Manifest permanece en 0.4.5 hasta el cierre.
+<!-- WORLDOS-SP46-FIX1-END -->

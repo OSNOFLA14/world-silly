@@ -226,7 +226,26 @@ export function createCharactersI2(engine,host){
 
     // ===== Interfaz =====
 
+    function manualPhoto(name){
+        try{
+            const m=engine.metadata();
+            const k=String(name||'').trim();
+            const p=m?.portraitsR2?.[k]?.image||m?.portraitsL1?.[k]?.image||'';
+            return /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p)?p:'';
+        }catch{return '';}
+    }
+
     function avatarEl(name,sh,size){
+        const photo=manualPhoto(name);
+        if(photo){
+            const img=document.createElement('img');
+            img.src=photo;
+            img.alt=String(name||'');
+            img.style.cssText=
+                'display:inline-block;object-fit:cover;border-radius:50%;flex:0 0 auto;'+
+                'width:'+size+'px;height:'+size+'px;background:'+(sh&&sh.color?sh.color:DEFAULT_COLOR);
+            return img;
+        }
         const s=document.createElement('span');
 
         s.textContent=sh&&sh.avatar

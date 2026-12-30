@@ -3,13 +3,14 @@
 export function createRpgR1(engine,host){
 const H=3600000,BASE=3,MAXSK=12,ATTR=['FUE','AGI','MEN','CAR'];
 const NAMES={FUE:'Fuerza',AGI:'Agilidad',MEN:'Mente',CAR:'Carisma'},BAD=['__proto__','constructor','prototype'];
-let dialog=null,owner='';
+let dialog=null,owner='',activeTab='stats';
+const SLOTS=[['weapon','Arma','⚔️'],['armor','Armadura','🛡️'],['accessory','Accesorio','💍'],['extra','Extra','🎒']];
 const clean=(v,m)=>String(v??'').replace(/[\r\n\t]+/g,' ').replace(/[\u00ab\u00bb"]/g,"'").replace(/\s{2,}/g,' ').trim().slice(0,m);
 const int=(v,lo,hi)=>{const n=Math.round(Number(v));return Number.isFinite(n)?Math.max(lo,Math.min(hi,n)):0;};
 const sign=n=>(n>=0?'+':'')+n;
 function key(){try{return String(engine.platform.scope());}catch{return '';}}
 function scope(){const k=key();if(k!==owner){owner=k;if(dialog&&dialog.open)dialog.close();}}
-function meta(){const m=engine.metadata(),s=m.rpgR1||={};if(!Array.isArray(s.allocs))s.allocs=[];return s;}
+function meta(){const m=engine.metadata(),s=m.rpgR1||={};if(!Array.isArray(s.allocs))s.allocs=[];if(!Array.isArray(s.inv))s.inv=[];if(!s.equip||typeof s.equip!=='object')s.equip={};if(!Array.isArray(s.shop))s.shop=[{id:'pocion',name:'Poción menor',slot:'consumable',price:15,note:'+20 HP'},{id:'racion',name:'Ración de viaje',slot:'consumable',price:8,note:'+25 Energía'},{id:'daga',name:'Daga sencilla',slot:'weapon',price:40,note:'+1 FUE'},{id:'capa',name:'Capa resistente',slot:'armor',price:55,note:'+1 AGI'}];return s;}
 function flag(k){try{const s=engine.metadata().rpgR1;return !(s&&s[k]===false);}catch{return true;}}
 const on=()=>flag('enabled'),voiceOn=()=>flag('voice');
 function mode(){try{const m=host.mode();return ['saving','balanced','immersive'].includes(m)?m:'balanced';}catch{return 'balanced';}}
@@ -93,7 +94,76 @@ function bar(label,v,max,color){const w=el('div',null,'margin:6px 0');w.append(e
  const b=el('div',null,'height:8px;border-radius:4px;background:rgba(127,127,127,.25);overflow:hidden');
  b.append(el('div',null,'height:100%;width:'+Math.max(0,Math.min(100,Math.round(v/max*100)))+'%;background:'+color));w.append(b);return w;}
 function update(){if(!dialog||!dialog.open)return;if(key()!==owner){dialog.close();return;}const a=dialog.querySelector('[data-area-r1]');if(a){a.replaceChildren();draw(a);}}
+function drawEquip(area,muted){
+ const s=meta();
+ area.append(el('h3','🛡️ Equipo actual','margin:8px 0 4px'));
+ for(const [slot,label,ic] of SLOTS){
+  const item=s.equip[slot];
+  const row=el('div',null,'display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--wos-border,rgba(127,127,127,.25));border-radius:8px;margin:4px 0');
+  row.append(el('span',ic+' '+label+': '+(item?item.name+(item.note?' ('+item.note+')':''):'Vacío'),'flex:1;font-size:13px'));
+  if(item)row.append(btn('Quitar',()=>{void save(()=>{s.inv.push({...item,qty:1});delete s.equip[slot];});}));
+  area.append(row);
+ }
+ area.append(el('h3','🎒 Inventario ('+s.inv.length+')','margin:12px 0 4px'));
+ if(!s.inv.length)area.append(el('p','Tu inventario está vacío. Añade objetos abajo o compra en Comercios.',muted));
+ s.inv.forEach((it,idx)=>{
+  const row=el('div',null,'display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 8px;border:1px solid var(--wos-border,rgba(127,127,127,.2));border-radius:8px;margin:4px 0');
+  row.append(el('span',it.name+' ×'+(it.qty||1)+(it.note?' · '+it.note:''),'flex:1;font-size:13px'));
+  if(SLOTS.some(([k])=>k===it.slot)){
+   row.append(btn('Equipar',()=>{void save(()=>{const prev=s.equip[it.slot];if(prev)s.inv.push({...prev,qty:1});s.equip[it.slot]={name:it.name,slot:it.slot,note:it.note||''};if((it.qty||1)>1)it.qty--;else s.inv.splice(idx,1);});},true));
+  }
+  row.append(btn('Usar/Quitar',()=>{void save(()=>{if((it.qty||1)>1)it.qty--;else s.inv.splice(idx,1);});}));
+  area.append(row);
+ });
+ area.append(el('h3','➕ Añadir objeto','margin:12px 0 4px'));
+ const form=document.createElement('form');form.style.cssText='display:grid;gap:6px';
+ const nameIn=document.createElement('input');nameIn.placeholder='Nombre (ej. Espada corta, Hierbas...)';nameIn.maxLength=50;nameIn.required=true;
+ const slotSel=document.createElement('select');
+ [['consumable','Consumible / Objeto'],...SLOTS.map(([k,l])=>[k,l])].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;slotSel.append(o);});
+ const noteIn=document.createElement('input');noteIn.placeholder='Efecto o nota opcional (ej. +1 FUE, +20 HP)';noteIn.maxLength=60;
+ const addB=btn('Añadir al inventario',null,true);addB.type='submit';
+ form.append(nameIn,slotSel,noteIn,addB);
+ form.onsubmit=e=>{e.preventDefault();const nm=clean(nameIn.value,50);if(!nm)return;void save(()=>{s.inv.push({name:nm,slot:slotSel.value,qty:1,note:clean(noteIn.value,60)});});};
+ area.append(form);
+}
+function drawShop(area,muted){
+ const s=meta(),cur=host.currency?.()||{name:'Dinero',icon:'🪙'},bal=Number(host.money?.()??0);
+ area.append(el('p','Saldo disponible: '+cur.icon+' '+bal+' '+cur.name,'font-weight:600;margin:6px 0'));
+ area.append(el('h3','🏪 Comercio actual','margin:8px 0 4px'));
+ if(!s.shop.length)area.append(el('p','No hay artículos en este comercio.',muted));
+ s.shop.forEach((it,idx)=>{
+  const row=el('div',null,'display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 8px;border:1px solid var(--wos-border,rgba(127,127,127,.2));border-radius:8px;margin:4px 0');
+  row.append(el('span',it.name+' · '+cur.icon+' '+it.price+(it.note?' ('+it.note+')':''),'flex:1;font-size:13px'));
+  row.append(btn('Comprar',()=>{if(bal<it.price){host.notice('Saldo insuficiente.');return;}if(host.setMoney?.(-it.price,'Compra: '+it.name)!==false){void save(()=>{s.inv.push({name:it.name,slot:it.slot||'consumable',qty:1,note:it.note||''});});host.notice('Comprado: '+it.name);}},true));
+  row.append(btn('✕',()=>{void save(()=>{s.shop.splice(idx,1);});}));
+  area.append(row);
+ });
+ if(s.inv.length){
+  area.append(el('h3','💰 Vender del inventario','margin:12px 0 4px'));
+  s.inv.forEach((it,idx)=>{
+   const sellPrice=Math.max(1,Math.round((Number(it.price)||10)*0.5));
+   const row=el('div',null,'display:flex;align-items:center;gap:6px;margin:4px 0');
+   row.append(el('span',it.name+' ×'+(it.qty||1),'flex:1;font-size:13px'));
+   row.append(btn('Vender (+'+sellPrice+')',()=>{if(host.setMoney?.(sellPrice,'Venta: '+it.name)!==false){void save(()=>{if((it.qty||1)>1)it.qty--;else s.inv.splice(idx,1);});host.notice('Vendido: '+it.name);}}));
+   area.append(row);
+  });
+ }
+ area.append(el('h3','➕ Añadir artículo al comercio','margin:12px 0 4px'));
+ const form=document.createElement('form');form.style.cssText='display:grid;gap:6px';
+ const nm=document.createElement('input');nm.placeholder='Artículo';nm.maxLength=50;nm.required=true;
+ const pr=document.createElement('input');pr.type='number';pr.min='1';pr.max='99999';pr.placeholder='Precio';pr.required=true;
+ const nt=document.createElement('input');nt.placeholder='Nota opcional';nt.maxLength=60;
+ const b=btn('Añadir al comercio',null,true);b.type='submit';
+ form.append(nm,pr,nt,b);
+ form.onsubmit=e=>{e.preventDefault();const n=clean(nm.value,50),p=Math.max(1,Math.round(Number(pr.value)||1));if(!n)return;void save(()=>{s.shop.push({id:'s_'+Date.now(),name:n,slot:'consumable',price:p,note:clean(nt.value,60)});});};
+ area.append(form);
+}
 function draw(area){const st=stateNow(),r=norm(st&&st.rpgR1),x=attrs(r),muted='color:var(--wos-muted);font-size:12px;margin:6px 0';
+ const tabs=el('div',null,'display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px');
+ [['stats','⚔️ Estadísticas'],['equip','🛡️ Equipo e Inventario'],['shop','🏪 Comercios']].forEach(([id,lbl])=>{tabs.append(btn(lbl,()=>{activeTab=id;update();},activeTab===id));});
+ area.append(tabs);
+ if(activeTab==='equip'){drawEquip(area,muted);return;}
+ if(activeTab==='shop'){drawShop(area,muted);return;}
  if(!on())area.append(el('p','El RPG est\u00e1 desactivado en esta partida.',muted));
  area.append(el('h3','Nivel '+x.lv,'margin:6px 0'),bar('Experiencia',r.xp,50*x.lv*(x.lv+1),'#a855f7'),bar('Salud',r.hp,hpMax(x.lv),'#ef4444'),bar('Energ\u00eda',r.en,100,'#f59e0b'));
  area.append(el('h3','Atributos'+(x.free>0?' \u00b7 '+x.free+' punto(s) libre(s)':''),'margin:12px 0 4px'));

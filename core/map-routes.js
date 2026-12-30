@@ -20,7 +20,7 @@ function draftRoute(names){scope();if(host.busy()){host.notice('Espera a que ter
  const t=text(route(Array.isArray(names)?names:stops));
  if(!t){host.notice('A\u00f1ade al menos una parada distinta de tu ubicaci\u00f3n.');return false;}
  try{return !!host.draft(t);}catch{return false;}}
-function miniOn(){try{const s=engine.metadata().mapX2;return !(s&&s.mini===false);}catch{return true;}}
+function miniOn(){try{const s=engine.metadata().mapX2;return !!(s&&s.mini===true);}catch{return false;}}
 async function setMini(on){if(!engine.platform.chatId()){host.notice('Abre una partida primero.');return false;}
  const m=engine.metadata(),prev=m.mapX2===undefined?undefined:JSON.stringify(m.mapX2);
  m.mapX2={...(m.mapX2&&typeof m.mapX2==='object'?m.mapX2:{}),mini:!!on};
@@ -32,7 +32,8 @@ function decorate(){scope();let mobile=false;try{mobile=!!host.mobile();}catch{}
  const w=storyWin();if(!w)return 0;let el=w.querySelector('[data-mini-x2]');
  if(mobile||w.classList.contains('wos-min')){if(el)el.remove();return 0;}
  const on=miniOn(),h=here(),l=list();
- const sig=(on?1:0)+'|'+h+'|'+l.map(p=>p.name+':'+p.x+':'+p.y).join(';');
+ if(!on){if(el)el.remove();return 0;}
+ const sig='1|'+h+'|'+l.map(p=>p.name+':'+p.x+':'+p.y).join(';');
  if(el&&el.dataset.sig===sig)return 0;
  try{if(getComputedStyle(w).position==='static')w.style.position='relative';}catch{}
  const box=document.createElement('div');box.dataset.miniX2='1';box.dataset.sig=sig;

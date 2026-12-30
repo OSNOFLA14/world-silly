@@ -949,3 +949,45 @@ b.wos-good { color: var(--wos-good); } b.wos-mid { color: var(--wos-mid); } b.wo
 }
 
 /* WORLDOS-SP46-FIX1-END */
+
+/* WorldOS System UI */
+#bg1.wos-cover50 {background-image:var(--wos-cover50)!important;background-size:cover;background-position:center 25%}
+#wos-home50 {padding:16px;flex:none;width:100%;order:-1}
+#wos-home50 header {display:flex;align-items:center;gap:14px;white-space:nowrap;margin-bottom:12px}
+#wos-home50>div {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(126px,100%),1fr));gap:12px}
+#wos-home50 button {border:1px solid #ffffff26;border-radius:14px;background:#171824cc;color:white;padding:0 0 10px;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+#wos-home50 button:is(:hover,:focus-visible){outline:2px solid #ac9ffa}
+#wos-home50 img {display:block;width:100%;aspect-ratio:3/4;object-fit:cover;margin-bottom:8px}
+.wos-dialog50 {width:min(430px,94vw);max-height:85dvh;overflow:auto;background:#20212f;color:#fafaff;border:1px solid #ffffff30;border-radius:18px;padding:22px;margin:auto}
+.wos-dialog50::backdrop {background:#08091699}
+.wos-dialog50 pre {white-space:pre-wrap;overflow-wrap:anywhere}
+.wos-dialog50 .menu_button {display:block;width:100%;margin:10px 0;padding:10px}
+.wos-dialog50 button:disabled {opacity:.4;cursor:not-allowed}
+.wos-dialog50 .wos-danger50 {color:#ffacab}
+
+/* Solo mientras hay una portada WorldOS activa. */
+html.wos-glass51 body #sheld,html.wos-glass51 body #chat .mes {background:transparent!important;backdrop-filter:none!important}
+html.wos-glass51 body #sheld #chat {
+ background:color-mix(in srgb,var(--SmartThemeBlurTintColor,#15171e) var(--wos-shade51,62%),transparent)!important;
+ backdrop-filter:blur(4px)!important;
+}
+html.wos-glass51 body #chat .mes_text {text-shadow:0 1px 3px #0009}
+html.wos-glass51 body #wos-desktop {
+ background:linear-gradient(#0a0f1b45,#080d195e),var(--wos-cover50) center 25% / cover no-repeat!important;
+}
+html.wos-glass51 body #wos-desktop .wos-win {
+ background:color-mix(in srgb,var(--wos-win) var(--wos-shade51,62%),transparent)!important;
+ backdrop-filter:blur(6px);
+}
+html.wos-glass51 #wos-desktop :is(.wos-win-body,.wos-story,#wos-body-story){background:transparent!important}
+
+/* Mini: the native composer remains in the normal chat flow. */
+#sheld #wos-mini-bar52{display:flex;align-items:center;gap:5px;width:100%;padding:4px 6px;box-sizing:border-box;flex:none;background:var(--SmartThemeBlurTintColor,#151821);border-radius:12px;color:var(--SmartThemeBodyColor,#eee)}
+#wos-mini-bar52 :is(select,button){min-width:0;margin:0;height:32px;border:1px solid #989bb644;border-radius:9px;padding:2px 8px;font:inherit;font-size:13px;color:inherit;background:#8882;cursor:pointer}
+#wos-mini-bar52 select{flex:1} #wos-mini-bar52 option{background:var(--SmartThemeBlurTintColor,#151821)}
+#wos-mini-bar52 button:first-child{font-weight:600;background:#8884ef30}
+html body #wos-desktop.wos-mini52:not(.wos-hidden){display:block!important;position:fixed!important;inset:auto var(--mini-right,8px) var(--mini-bottom,140px) auto!important;width:min(400px,calc(100vw - 12px))!important;height:min(54dvh,520px,calc(100dvh - var(--mini-bottom,140px) - 42px))!important;min-height:0!important;min-width:0!important;margin:0!important;padding:0!important;overflow:hidden!important;background:transparent!important;z-index:1500!important;border-radius:16px;box-shadow:0 12px 40px #0005}
+html body #wos-desktop.wos-mini52>:not(#wos-area):not(dialog),html body #wos-desktop.wos-mini52 #wos-area .wos-win:not(.mini-current52){display:none!important}
+html body #wos-desktop.wos-mini52 #wos-area,html body #wos-desktop.wos-mini52 #wos-area .wos-win.mini-current52{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;min-height:0!important;min-width:0!important;display:flex!important;flex-direction:column!important;resize:none!important;transform:none!important;padding:0!important;box-sizing:border-box}
+html body #wos-desktop.wos-mini52 #wos-area .wos-win.mini-current52{background:var(--wos-win)!important;visibility:visible!important;opacity:1!important}
+#wos-desktop.wos-mini52 .wos-win-head{cursor:default!important}
